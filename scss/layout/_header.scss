@@ -1,1 +1,158 @@
 @use "../foundation" as *;
+
+.header {
+  width: 100%;
+  height: 8rem;
+  padding-inline: hvw(100);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+
+   @include sp {
+    height: hsvw(50);
+    padding: 0;
+    padding-left: hsvw(20);
+  }
+}
+
+
+.header__logo {
+  align-self: flex-start;
+  margin-top: 1.474rem;
+
+  @include sp {
+   margin-top: hsvw(9.89);
+   width: hsvw(208.63);
+  }
+}
+
+.header__hb-btn {
+  width: hsvw(71);
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $color-red;
+  cursor: pointer;
+}
+
+.header__hb-inner {
+  width: hsvw(33);
+  height: hsvw(28);
+  position: relative;
+
+  span {
+    width: hsvw(33);
+    height: hsvw(4);
+    border-radius: 0.2rem;
+    background-color:$color-white;
+    position: absolute;
+    transition: all 0.3s;
+
+    &:nth-child(1) { top: 0; }
+    &:nth-child(2) { top: 50%; transform: translateY(-50%); }
+    &:nth-child(3) { bottom: 0; }
+  }
+
+  &.is-active span {
+    &:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg);}
+    &:nth-child(2) { display: none; }
+    &:nth-child(3) { top: 50%; transform: translateY(-50%) rotate(-45deg);}
+  }
+}
+
+.header__nav {
+  @include sp {
+    width: hsvw(300);
+    position: fixed;
+    top: hsvw(50);
+    right: -120%;
+    background-color: $color-red;
+    transition: all 1s;
+  }
+   &.is-active {
+    right: 0;
+  }
+}
+
+.header__nav ul {
+  display: flex;
+  align-items: stretch;
+  column-gap: hvw(33);
+
+  @include sp {
+    display: block;
+  }
+}
+
+.header__nav li {
+  display: flex;
+  width: auto;
+  height: auto;
+
+  @include sp {
+    height: hsvw(58);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: black;
+  }
+  }
+}
+
+.header__nav a {
+  font-size: 1.7rem;
+  padding-top: 1.2rem;
+  position: relative;
+
+  &::after {
+         @include pc {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 0;
+          height: 1px;
+          background-color: black;
+          transition: width 0.3s ease;
+         }
+        }
+
+        &:hover {
+          @include pc {
+          &::after {
+            width: 100%;
+          }
+        } 
+        }
+
+  @include sp {
+    font-size: hsvw(18);
+    padding-top: hsvw(18);
+    padding-left: hsvw(20);
+    color: $color-white;
+  }
+
+}
+
+.header__nav button {
+  width: 15rem;
+  height: 4.5rem;
+  font-size: 1.5rem;
+  padding-left: 3rem;
+  padding-top: 0.3rem;
+  color: $color-white;
+  background-color: $color-red;
+  border: 0.1rem solid $color-red;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-red;
+    background-color: $color-white;
+  }
+}

@@ -1,6 +1,10 @@
 //フォント
 $font-family-base: "YuGothic", "Yu Gothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
 
+//color
+$color-red: rgba(203, 0, 0, 1);
+$color-white: rgba(255, 255, 255, 1);
+
 @mixin sp {
   @media (max-width: 767px) {
     @content;
@@ -15,4 +19,18 @@ $font-family-base: "YuGothic", "Yu Gothic", "Noto Sans JP", "Hiragino Kaku Gothi
 
 @function vw($pixelSize, $baseWidth: 1080) {
   @return calc($pixelSize / $baseWidth * 100vw);
+}
+
+@function hvw($pixelSize) {
+  @return min(calc($pixelSize / 1080 * 100vw), $pixelSize * 1px);
+}
+
+// スマホ（375px）基準のvw計算
+@function svw($pixelSize, $baseWidth: 375) {
+  @return calc($pixelSize / $baseWidth * 100vw);
+}
+
+// スマホ基準で、最大値を制限する（hvwのスマホ版）
+@function hsvw($pixelSize) {
+  @return min(calc($pixelSize / 375 * 100vw), $pixelSize * 1px);
 }
